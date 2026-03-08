@@ -12,6 +12,12 @@
 
 #include "statis.h"
 
+/*
+    Jumlah item maksimal yang dapat
+    ditampung dalam msatu list
+*/
+const int MAX_ITEM = 10;
+
 /* 
  =================
    Fungsi helper
@@ -28,7 +34,7 @@ int countElement(list L) {
     int temp = L.first;
     while(temp != -1) {
         count++;
-        temp = L.data[bantu].next;
+        temp = L.nilai[temp].next;
     }
     return count;
 }
@@ -42,7 +48,7 @@ int countElement(list L) {
 */
 int emptyElement(list L) {
     for(int i = 0; i < MAX_ITEM; i++) {
-        if(L.data[i].next == -2) {
+        if(L.nilai[i].next == -2) {
             return i;
         }
     }
@@ -61,14 +67,14 @@ void addFirst(nilai temp, list *L) {
         // Ambil index elemen kosong
         int baru = emptyElement(*L);
 
-        // Memasukkan data ke dalam kontainer
-        (*L).data[baru].kontainer = temp;
+        // Memasukkan nilai ke dalam kontainer
+        (*L).nilai[baru].kontainer = temp;
         
         // Menentukan next dari elemen
         if((*L).first == -1) {
-            (*L).data[baru].next = -1;
+            (*L).nilai[baru].next = -1;
         } else {
-            (*L).data[baru].next = (*L).first;
+            (*L).nilai[baru].next = (*L).first;
         }
         
         (*L).first = baru;
@@ -83,17 +89,17 @@ void addAfter(int prev, nilai temp, list *L) {
         // Ambil index elemen kosong
         int baru = emptyElement(*L);
 
-        // Memasukkan data ke dalam kontainer
-        (*L).data[baru].kontainer = temp;
+        // Memasukkan nilai ke dalam kontainer
+        (*L).nilai[baru].kontainer = temp;
         
         // Menentukan next dari elemen
-        if((*L).data[prev].next == -1) {
-            (*L).data[baru].next = -1;
+        if((*L).nilai[prev].next == -1) {
+            (*L).nilai[baru].next = -1;
         } else {
-            (*L).data[baru].next = (*L).data[prev].next;
+            (*L).nilai[baru].next = (*L).nilai[prev].next;
         }
         
-        (*L).data[prev].next = baru;
+        (*L).nilai[prev].next = baru;
     } else {
         printf("sudah tidak dapat ditambah\n");
     }
@@ -109,8 +115,8 @@ void addLast(nilai temp, list *L) {
         if(countElement(*L) < MAX_ITEM) {
             // Ambil index pertama, lalu loop sampai ketemu index terakhir
             int prev = (*L).first;
-            while((*L).data[prev].next != -1) {
-                prev = (*L).data[prev].next;
+            while((*L).nilai[prev].next != -1) {
+                prev = (*L).nilai[prev].next;
             }
             addAfter(prev, temp, L);
         } else {
@@ -129,7 +135,7 @@ void delFirst(list *L) {
         if(countElement(*L) == 1) {
             (*L).first = -1;
         } else {
-            (*L).first = (*L).data[hapus].next;
+            (*L).first = (*L).nilai[hapus].next;
         }
         
         /*
@@ -138,7 +144,7 @@ void delFirst(list *L) {
             Hal ini dilakukan karena pada list statis
             memory sudah diassign terlebih dahulu.
         */
-        (*L).data[hapus].next = -2;
+        (*L).nilai[hapus].next = -2;
     } else {
         printf("list kosong\n");
     }
@@ -146,18 +152,18 @@ void delFirst(list *L) {
 
 void delAfter(int prev, list *L) {
     // Guard agar tidak segmentation fault
-    if((prev != -1) && (*L).data[prev].next != -1) {
+    if((prev != -1) && (*L).nilai[prev].next != -1) {
         // Ambil index next dari prev
-        int hapus = (*L).data[prev].next;
+        int hapus = (*L).nilai[prev].next;
 
         // Menentukan next dari elemen
         if(hapus != -1) {
-            if((*L).data[hapus].next == -1) {
-                (*L).data[prev].next = -1;
+            if((*L).nilai[hapus].next == -1) {
+                (*L).nilai[prev].next = -1;
             } else {
-                (*L).data[prev].next = (*L).data[hapus].next;
+                (*L).nilai[prev].next = (*L).nilai[hapus].next;
             }
-            (*L).data[hapus].next = -2;
+            (*L).nilai[hapus].next = -2;
         }
     }
 }
@@ -174,9 +180,9 @@ void delLast(list *L) {
             int hapus = (*L).first;
             int prev = -1;
 
-            while((*L).data[hapus].next != -1) {
+            while((*L).nilai[hapus].next != -1) {
                 prev = hapus;
-                hapus = (*L).data[hapus].next;
+                hapus = (*L).nilai[hapus].next;
             }
             delAfter(prev, L);
         }
@@ -187,18 +193,18 @@ void delLast(list *L) {
 
 /*
     Pada list statis, terdapat 2 cara
-    untuk menukar data. 
+    untuk menukar nilai. 
 
     Cara pertama adalah dengan menukar next dari prev dan
     kedua elemen, sedangkan cara kedua adalah dengan
-    menukar datanya. 
+    menukar nilainya. 
 */
 void swap(int from, int to, list *L) {
     // Cek kalau kedua elemen valid
     if (from != -2 && to != -2) {
         // Tukar elemen
-        nilai temp = (*L).data[from].kontainer;
-        (*L).data[from].kontainer = (*L).data[to].kontainer;
-        (*L).data[to].kontainer = temp;
+        nilai temp = (*L).nilai[from].kontainer;
+        (*L).nilai[from].kontainer = (*L).nilai[to].kontainer;
+        (*L).nilai[to].kontainer = temp;
     }
 }

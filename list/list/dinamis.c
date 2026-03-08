@@ -11,6 +11,7 @@
 */
 
 #include "dinamis.h"
+#include <stdlib.h>
 
 /* 
  =================
@@ -25,10 +26,10 @@
 */
 int countElement(list L) {
     int count = 0;
-    int temp = L.first;
-    while(temp != -1) {
+    elemen* temp = L.first;
+    while(temp != NULL) {
         count++;
-        temp = L.data[bantu].next;
+        temp = temp->next;
     }
     return count;
 }

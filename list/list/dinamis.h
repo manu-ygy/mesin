@@ -3,28 +3,27 @@
     Variable apa saja yang mau ditampung di dalam list
 */
 typedef struct {
-    
+    int nilai;
 } nilai;
 
-typedef struct {
+typedef struct elemen elemen;
+struct elemen {
     nilai kontainer;
-    int next;
-} elemen;
+    elemen* next;
+};
 
 typedef struct {
-    int first;
+    elemen* first;
 
     // Uncomment jika dibutuhkan.
     // int count;
-    
-    elemen data[MAX_ITEM];
 } list;
 
 int countElement(list L);
-int emptyElement(list L);
 void addFirst(nilai temp, list *L);
-void addAfter(int prev, nilai temp, list *L);
+void addAfter(elemen* prev, nilai temp, list *L);
 void addLast(nilai temp, list *L);
 void delFirst(list *L);
-void delAfter(int prev, list *L);
+void delAfter(elemen* prev, list *L);
 void delLast(list *L);
+void swap(elemen* from, elemen* to);

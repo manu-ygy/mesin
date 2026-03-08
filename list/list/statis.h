@@ -1,16 +1,10 @@
 #include <stdio.h>
 
 /*
-    Jumlah item maksimal yang dapat
-    ditampung dalam msatu list
-*/
-const MAX_ITEM = 10;
-
-/*
     Variable apa saja yang mau ditampung di dalam list
 */
 typedef struct {
-    
+    int nilai_data;
 } nilai;
 
 typedef struct {
@@ -24,7 +18,7 @@ typedef struct {
     // Uncomment jika dibutuhkan.
     // int count;
     
-    elemen data[MAX_ITEM];
+    elemen nilai[10];
 } list;
 
 int countElement(list L);
@@ -35,3 +29,4 @@ void addLast(nilai temp, list *L);
 void delFirst(list *L);
 void delAfter(int prev, list *L);
 void delLast(list *L);
+void swap(int from, int to, list *L);
